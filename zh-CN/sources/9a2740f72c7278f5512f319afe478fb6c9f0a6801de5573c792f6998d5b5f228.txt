@@ -1,0 +1,11 @@
+  /**
+   * Add a option for this command
+   * @param rawName Raw option name(s)
+   * @param description Option description
+   * @param config Option config
+   */
+  option(rawName: string, description: string, config?: OptionConfig): this {
+    const option = new Option(rawName, description, config)
+    this.options.push(option)
+    return this
+  }

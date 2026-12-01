@@ -1,0 +1,16 @@
+  constructor(
+    rawName: string,
+    description: string,
+    config: CommandConfig | undefined = {},
+    cli: CAC,
+  ) {
+    this.rawName = rawName
+    this.description = description
+    this.config = config
+    this.cli = cli
+
+    this.options = []
+    this.aliasNames = []
+    this.name = removeBrackets(rawName)
+    this.args = findAllBrackets(rawName)
+    this.examples = []

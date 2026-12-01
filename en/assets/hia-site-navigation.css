@@ -1,0 +1,378 @@
+
+html[data-hia-site-navigation] {
+  --hia-site-header:76px;
+  --hia-site-tabs:52px;
+  scroll-padding-top:calc(var(--hia-site-header) + var(--hia-site-tabs) + 16px)
+}
+[data-hia-site-navigation] body {
+  margin:0;
+  padding:var(--hia-site-header) 0 0
+}
+[data-hia-site-navigation] .hia-site-header,[data-hia-site-navigation] .hia-site-tabs {
+  box-sizing:border-box;
+  background:var(--hia-surface,#fff);
+  border-bottom:1px solid var(--hia-border,#dce4ef);
+  color:var(--hia-text,#17253a)
+}
+.hia-site-header {
+  position:fixed;
+  z-index:40;
+  inset:0 0 auto;
+  height:var(--hia-site-header);
+  font:16px/1.75 "Segoe UI","Microsoft YaHei",system-ui,sans-serif
+}
+.hia-site-header-inner {
+  height:100%;
+  display:flex;
+  align-items:center;
+  gap:24px;
+  width:min(1376px,calc(100% - 48px));
+  margin:auto;
+  min-width:0
+}
+.hia-site-header a,.hia-site-tabs a {
+  color:inherit;
+  text-decoration:none
+}
+.hia-site-header a:hover,.hia-site-tabs a:hover {
+  text-decoration:underline;
+  text-underline-offset:4px
+}
+.hia-site-brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+  min-width:0;
+  max-width:min(44vw,320px)
+}
+.hia-site-mark {
+  width:34px;
+  height:36px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:10px 10px 10px 3px;
+  background:var(--hia-accent,#0047ab);
+  color:var(--hia-color-accent-contrast,#fff);
+  font-size:.72rem;
+  font-weight:800
+}
+.hia-site-title {
+  min-width:0;
+  font-size:.94rem;
+  font-weight:750;
+  line-height:1.2;
+  overflow-wrap:break-word
+}
+.hia-site-title>[data-hia-ui-message] {
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden
+}
+.hia-site-caption {
+  display:block;
+  font-size:.66rem;
+  font-weight:400;
+  margin-top:4px;
+  color:var(--hia-muted,#526177);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+.hia-site-primary {
+  display:flex;
+  gap:22px;
+  margin-left:18px;
+  flex:1 1 auto;
+  min-width:0;
+  overflow:auto;
+  font-size:.86rem;
+  white-space:nowrap
+}
+.hia-site-header a[aria-current],.hia-site-tabs a[aria-current] {
+  color:var(--hia-accent,#0047ab);
+  font-weight:700
+}
+.hia-site-tools {
+  display:flex;
+  flex-shrink:0;
+  gap:12px;
+  align-items:center;
+  margin-left:auto;
+  min-width:0;
+  font-size:.79rem
+}
+.hia-site-exception-locale[hidden] { display: none; }
+body:has(.hia-jsdoc-exceptions:target) .hia-site-default-locale { display: none; }
+body:has(.hia-jsdoc-exceptions:target) .hia-site-exception-locale[hidden] { display: inline-flex !important; }
+.hia-site-language {
+  white-space:nowrap
+}
+.hia-site-version {
+  position:relative;
+  flex-shrink:0;
+  max-width:12rem
+}
+.hia-site-version>summary {
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+.hia-site-version>summary,.hia-site-mobile>summary {
+  list-style:none;
+  cursor:pointer;
+  border:1px solid var(--hia-border,#dce4ef);
+  border-radius:8px;
+  padding:6px 11px;
+  min-height:24px;
+  font-size:.78rem;
+  white-space:nowrap
+}
+.hia-site-header summary::-webkit-details-marker {
+  display:none
+}
+.hia-site-version-menu,.hia-site-mobile>nav {
+  position:absolute;
+  top:calc(100% + 4px);
+  width:min(248px,calc(100vw - 32px));
+  box-sizing:border-box;
+  padding:10px;
+  border:1px solid var(--hia-border,#dce4ef);
+  border-radius:12px;
+  background:var(--hia-surface,#fff);
+  box-shadow:0 12px 36px #001a3b1c;
+  max-height:calc(100dvh - var(--hia-site-header) - 20px);
+  overflow:auto
+}
+.hia-site-version-menu {
+  left:0
+}
+.hia-site-version-menu p,.hia-site-mobile p {
+  font-size:.74rem;
+  color:var(--hia-muted,#526177);
+  margin:5px 8px
+}
+.hia-site-version-menu a,.hia-site-mobile nav a {
+  display:block;
+  padding:10px 8px;
+  border-radius:7px;
+  font-size:.85rem;
+  overflow-wrap:break-word
+}
+.hia-site-version-menu a:hover,.hia-site-mobile nav a:hover {
+  background:var(--hia-accent-soft,#edf3ff)
+}
+.hia-site-mobile {
+  display:none;
+  position:relative
+}
+.hia-site-mobile>nav {
+  right:0
+}
+.hia-site-tabs {
+  position:sticky;
+  top:var(--hia-site-header);
+  z-index:25;
+  font:16px/1.75 "Segoe UI","Microsoft YaHei",system-ui,sans-serif
+}
+.hia-site-tabs>div {
+  display:flex;
+  gap:30px;
+  align-items:center;
+  min-height:var(--hia-site-tabs);
+  width:min(1240px,calc(100% - 64px));
+  margin:auto;
+  overflow:auto;
+  white-space:nowrap
+}
+.hia-site-tabs a {
+  font-size:.85rem;
+  padding:13px 0 10px;
+  border-bottom:3px solid transparent
+}
+.hia-site-tabs a[aria-current] {
+  border-color:var(--hia-accent,#0047ab)
+}
+.hia-site-skip {
+  position:fixed;
+  top:-100px;
+  left:20px;
+  z-index:1000;
+  background:var(--hia-surface,#fff);
+  padding:10px
+}
+.hia-site-skip:focus {
+  top:10px
+}
+[data-hia-site-navigation] :focus-visible {
+  outline:3px solid var(--hia-color-focus-ring,var(--hia-accent,#0047ab));
+  outline-offset:3px
+}
+[data-hia-site-navigation] .hia-shell {
+  min-height:calc(100dvh - var(--hia-site-header) - var(--hia-site-tabs))
+}
+[data-hia-site-navigation] .hia-sidebar {
+  top:calc(var(--hia-site-header) + var(--hia-site-tabs));
+  max-height:calc(100dvh - var(--hia-site-header) - var(--hia-site-tabs));
+  min-height:0
+}
+[data-hia-site-navigation] #hia-site-main {
+  scroll-margin-top:16px;
+  min-width:0
+}
+@media(max-width:1150px) {
+  .hia-site-primary {
+    gap:16px;
+    margin-left:0
+  }
+  .hia-site-header-inner {
+    gap:16px
+  }
+  .hia-site-caption {
+    display:none
+  }
+}
+@media(max-width:800px) {
+  html[data-hia-site-navigation] {
+    --hia-site-header:68px;
+    --hia-site-tabs:46px
+  }
+  .hia-site-header-inner {
+    width:calc(100% - 28px);
+    gap:10px
+  }
+  .hia-site-brand {
+    gap:8px;
+    max-width:calc(100% - 54px)
+  }
+  .hia-site-mark {
+    width:28px;
+    min-width:28px;
+    height:30px;
+    font-size:.6rem
+  }
+  .hia-site-title {
+    font-size:.78rem
+  }
+  .hia-site-primary,.hia-site-version,.hia-site-language {
+    display:none
+  }
+  .hia-site-mobile {
+    display:block
+  }
+  .hia-site-tabs>div {
+    width:calc(100% - 36px);
+    gap:22px
+  }
+  .hia-site-tabs a {
+    font-size:.78rem;
+    padding:10px 0 7px
+  }
+}
+@media(max-width:370px) {
+  .hia-site-title {
+    font-size:.7rem
+  }
+  .hia-site-header-inner {
+    gap:7px
+  }
+  .hia-site-tabs>div {
+    gap:18px;
+    width:calc(100% - 32px)
+  }
+}
+@media print {
+  .hia-site-header,.hia-site-tabs,.hia-site-skip {
+    display:none!important
+  }
+  [data-hia-site-navigation] body {
+    padding:0
+  }
+}
+@media(forced-colors:active) {
+  .hia-site-header,.hia-site-version-menu,.hia-site-mobile>nav {
+    border:1px solid CanvasText
+  }
+  .hia-site-mark {
+    forced-color-adjust:none;
+    background:Highlight;
+    color:HighlightText
+  }
+  .hia-site-header a,.hia-site-tabs a {
+    color:LinkText
+  }
+  .hia-site-header a[aria-current],.hia-site-tabs a[aria-current] {
+    outline:1px solid Highlight;
+    outline-offset:3px
+  }
+}
+
+:root[data-hia-site-navigation][data-hia-scheme] {--hia-bg:#f6f8fc;--hia-surface:#fff;--hia-text:#17253a;--hia-muted:#526177;--hia-border:#dce4ef;--hia-site-soft:#edf3ff;--hia-accent-soft:var(--hia-site-soft);--hia-site-brand-contrast:#fff;color-scheme:light}
+:root[data-hia-site-navigation][data-hia-scheme="dark"] {--hia-bg:#0c1525;--hia-surface:#142138;--hia-text:#e8effa;--hia-muted:#b2c1d6;--hia-border:#34445c;--hia-site-soft:#1c3050;--hia-accent:#93c5fd;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-hia-site-navigation][data-hia-scheme="system"]{--hia-bg:#0c1525;--hia-surface:#142138;--hia-text:#e8effa;--hia-muted:#b2c1d6;--hia-border:#34445c;--hia-site-soft:#1c3050;--hia-accent:#93c5fd;color-scheme:dark}}
+[data-hia-site-navigation] body{font:16px/1.75 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:var(--hia-bg);color:var(--hia-text)}
+[data-hia-site-navigation] .hia-shell{width:min(1240px,calc(100% - 64px));margin:auto;grid-template-columns:232px minmax(0,1fr) 170px;gap:36px;align-items:start;padding:30px 0 60px;min-height:0}
+[data-hia-site-navigation] .hia-sidebar{position:static;height:auto;padding:0 20px 0 0;background:transparent;border-right:1px solid var(--hia-border);font-size:.83rem}
+[data-hia-site-navigation] .hia-project-split-site .hia-sidebar{height:auto;max-height:none;overflow:visible;position:static;top:auto}
+[data-hia-site-navigation] .hia-site-mark{background:var(--hia-color-accent,#0047ab);color:var(--hia-site-brand-contrast)}
+[data-hia-site-navigation] .hia-project-view-button[aria-pressed="true"]{background:var(--hia-color-accent,#0047ab);color:var(--hia-site-brand-contrast)}
+.hia-site-directory{position:sticky;top:calc(var(--hia-site-header) + var(--hia-site-tabs) + 30px);max-height:calc(100dvh - var(--hia-site-header) - var(--hia-site-tabs) - 50px);overflow:auto;min-width:0}
+.hia-site-directory>summary{display:none}.hia-site-directory h1{font-size:.9rem}.hia-site-directory .hia-theme-switch{display:none}
+[data-hia-site-navigation] .hia-main{padding:7px 0;min-width:0;max-width:none;margin:0;border:0;border-radius:0;background:transparent}
+[data-hia-site-navigation] .hia-project-entry{border:0;border-radius:0;background:transparent;padding:0;margin:0}
+[data-hia-site-navigation] .hia-project-topic-header :is(h1,h2){font:700 2.35rem/1.25 Consolas,monospace;letter-spacing:-.045em;min-width:0;overflow-wrap:break-word;margin:16px 0 24px}
+.hia-site-project-name{font-size:.9rem;font-weight:700}.hia-site-api-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.hia-site-breadcrumbs{font-size:.75rem;color:var(--hia-muted);margin:0 0 28px;overflow-wrap:break-word}.hia-site-eyebrow{font-size:.76rem;letter-spacing:.13em;color:var(--hia-muted);font-weight:750;text-transform:uppercase;margin:0 0 20px}
+[data-hia-site-navigation] .hia-kind{font-size:.75rem;border-radius:20px;border-color:var(--hia-border);padding:4px 10px;margin:0 6px 18px 0}
+[data-hia-site-navigation] .hia-project-topic-section{border:0;border-radius:0;border-top:1px solid var(--hia-border);margin:18px 0;padding:22px 0;background:transparent}
+[data-hia-site-navigation] .hia-project-topic-section>summary{padding:0;background:transparent;font-size:1.05rem}
+[data-hia-site-navigation] .hia-project-topic-section-body{padding:16px 0 0}
+[data-hia-site-navigation] .hia-project-topic-section[data-hia-topic-section="summary"]{border:0;padding:0}
+[data-hia-site-navigation] .hia-project-topic-section[data-hia-topic-section="summary"]>h3{display:none}
+[data-hia-site-navigation] .hia-signature{border:1px solid var(--hia-border);border-radius:10px;padding:17px 20px;background:var(--hia-surface);overflow:auto;max-width:100%;white-space:pre;font:13px/1.9 Consolas,monospace}
+[data-hia-site-navigation] .hia-site-field{border-top:1px solid var(--hia-border);padding:22px 0;margin:18px 0}
+[data-hia-site-navigation] .hia-site-field h3{font-size:1.14rem;margin:0 0 12px}
+[data-hia-site-navigation] .hia-site-field code{font:13px Consolas,monospace}
+/* <lang><zh-CN>源码折叠标题复用确认稿路径字体，避免基础主题字体回退引发长布局。</zh-CN><en>Source-disclosure headings reuse confirmed path typography to avoid costly base-theme font fallback.</en></lang> */
+[data-hia-site-navigation] :is(.hia-source-preview,.hia-source-fragment) summary{font-family:Consolas,monospace}
+.hia-site-field-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid var(--hia-border);border-radius:10px;overflow:hidden;background:var(--hia-surface);font-size:.9rem}.hia-site-field-table th,.hia-site-field-table td{padding:13px 16px;vertical-align:top;text-align:left;border-bottom:1px solid var(--hia-border);overflow-wrap:break-word}.hia-site-field-table th{background:var(--hia-site-soft);font-weight:600}.hia-site-field-table th:first-child{width:27%}.hia-site-field-table tr:last-child td{border-bottom:0}.hia-site-field-table p{margin:0}
+.hia-site-toc{position:sticky;top:calc(var(--hia-site-header) + var(--hia-site-tabs) + 30px);max-height:calc(100dvh - 180px);overflow:auto;border-left:1px solid var(--hia-border);padding-left:16px;font-size:.78rem;min-width:0}
+.hia-site-toc strong{font-size:.7rem;color:var(--hia-muted)}[data-hia-reading-outline] a{display:block;padding:7px 0;color:var(--hia-muted);overflow-wrap:break-word}
+.hia-site-mobile-outline,.hia-site-source-mobile-directory{display:none}.hia-site-source-shell h1{font-size:2.35rem}.hia-site-source-path{overflow-wrap:break-word;font:13px Consolas,monospace}
+.hia-site-notice{padding:16px 18px;border:1px solid #ead8a8;border-left-width:3px;border-radius:7px;background:#fffbeb;color:#713f12;margin:24px 0;font-size:.87rem}
+[data-hia-site-navigation] [data-hia-source-fetch-status]:not([hidden]),[data-hia-site-navigation] .hia-project-load-error{padding:16px 18px;background:var(--hia-site-soft);border:1px solid var(--hia-border);border-left:3px solid var(--hia-accent);border-radius:7px;margin:24px 0;font-size:.87rem}
+[data-hia-site-navigation] [data-hia-source-state="denied"] [data-hia-source-fetch-status],[data-hia-site-navigation] [data-hia-source-state="aborted"] [data-hia-source-fetch-status]{background:#fffbeb;border-color:#ead8a8;color:#713f12}
+[data-hia-site-navigation] :is([data-hia-source-state="integrity-error"],[data-hia-source-state="network-error"],[data-hia-source-state="not-found"]) [data-hia-source-fetch-status],[data-hia-site-navigation] .hia-project-load-error{background:#fff1f2;border-color:#f0bac2;color:#9f1239}
+[data-hia-site-navigation] [data-hia-source-state="ready"] [data-hia-source-fetch-status]{background:#f0fdf4;border-color:#c6e7cf;color:#166534}
+[data-hia-site-navigation] [data-hia-source-state]:not([data-hia-source-state="ready"]) .hia-source-code{display:none}
+[data-hia-site-navigation] [data-hia-open-request]:disabled{opacity:.5;cursor:not-allowed}
+.hia-site-source-shell .hia-source-code{border:1px solid var(--hia-border);border-radius:10px;background:var(--hia-surface);color:var(--hia-text);overflow:auto;max-width:100%;padding:14px 18px;font:13px/1.95 Consolas,monospace}
+.hia-site-source-shell .hia-source-line-number{color:var(--hia-muted)}
+.hia-site-source-shell .hia-sidebar a{display:block;padding:8px 10px;overflow-wrap:break-word}
+/* <lang><zh-CN>增强控件在首绘保留最终尺寸，绑定完成前不可见且不可聚焦，避免顶部工具挤动正文。</zh-CN><en>Reserve final control dimensions at first paint, keeping controls invisible and unfocusable until bound so header tools do not move prose.</en></lang> */
+.hia-site-reading-trigger{visibility:hidden;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--hia-border);background:var(--hia-surface);color:var(--hia-text);border-radius:8px;padding:6px 11px;font:inherit;font-size:.79rem;min-height:36px;cursor:pointer}.hia-site-static-search{display:inline-flex}
+[data-hia-reading-ready] .hia-site-reading-trigger{visibility:visible}
+/* <lang><zh-CN>真正禁脚本时无增强待绑定，沿原生导航布局移除空控件位置。</zh-CN><en>With scripting disabled there is no pending enhancement, so retain native navigation geometry without empty control slots.</en></lang> */
+@media(scripting:none){.hia-site-reading-trigger{display:none}}
+[data-hia-site-navigation] dialog{width:min(650px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--hia-border);border-radius:16px;background:var(--hia-surface);color:var(--hia-text);box-shadow:0 25px 90px #00132d44}
+[data-hia-site-navigation] dialog::backdrop{background:#0c1c3680}[data-hia-site-navigation] dialog header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--hia-border);gap:12px}
+[data-hia-site-navigation] dialog h2{margin:0;font-size:1rem}.hia-site-dialog-body{padding:22px}.hia-site-dialog-body label{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--hia-border)}
+.hia-site-dialog-body select,.hia-site-dialog-body input{font:inherit;color:inherit;border:1px solid var(--hia-border);border-radius:6px;background:var(--hia-surface);padding:8px;min-width:0}.hia-site-dialog-body input{width:100%;margin:14px 0}
+[data-hia-reading-results]{max-height:45dvh;overflow:auto}[data-hia-reading-results] a{display:block;padding:12px;border-bottom:1px solid var(--hia-border);overflow-wrap:break-word}
+[data-hia-reading-close],[data-hia-reading-copy]{border:1px solid var(--hia-border);border-radius:5px;background:var(--hia-surface);color:var(--hia-text);padding:5px 8px;cursor:pointer}
+[data-hia-reading-copy]{float:right;font-size:.7rem}[data-hia-reading-wrap="wrap"] .hia-signature,[data-hia-reading-wrap="wrap"] .hia-source-code-line{white-space:pre-wrap!important;overflow-wrap:anywhere;min-width:0!important}
+/* <lang><zh-CN>行号链接承接原锚点，整行仍呈现当前目标，覆盖原生输出和静态阅读。</zh-CN><en>Line-number links own existing anchors while the full row retains target styling for native output and static reading.</en></lang> */
+.hia-source-code-line:target,.hia-source-code-line:has(>.hia-source-line-number:target){background:var(--hia-accent-soft)}
+[data-hia-site-navigation] [data-hia-topic-section="declaration"]{position:relative;border:0;padding:0}
+[data-hia-site-navigation] [data-hia-topic-section="declaration"]>h3{border:1px solid var(--hia-border);border-bottom:0;border-radius:10px 10px 0 0;background:var(--hia-surface);font-size:.7rem;font-weight:400;margin:0;padding:9px 16px}
+[data-hia-site-navigation] [data-hia-topic-section="declaration"]>.hia-signature{border-radius:0 0 10px 10px;margin:0}
+[data-hia-site-navigation] [data-hia-topic-section="declaration"]>[data-hia-reading-copy]{position:absolute;float:none;right:10px;top:5px}
+[data-hia-reading-lines="hide"] .hia-source-line-number{display:none!important}
+[data-hia-site-navigation] [id]{scroll-margin-top:16px}
+@media(max-width:1150px){[data-hia-site-navigation] .hia-shell{grid-template-columns:210px minmax(0,1fr);gap:28px}.hia-site-toc{display:none}.hia-site-mobile-outline{display:block;border:1px solid var(--hia-border);border-radius:8px;background:var(--hia-surface);margin-bottom:14px}.hia-site-mobile-outline>summary{padding:11px 13px;font-size:.83rem}.hia-site-mobile-outline nav{padding:0 13px 12px}.hia-site-search-trigger kbd{display:none}}
+@media(max-width:800px){[data-hia-site-navigation] .hia-shell{display:block;width:calc(100% - 36px);padding-top:18px}.hia-site-directory{position:static;max-height:none;margin-bottom:14px;border:1px solid var(--hia-border);border-radius:8px;background:var(--hia-surface)}.hia-site-directory>summary{display:block;padding:11px 13px;font-weight:600;font-size:.83rem}.hia-site-directory>summary:before{content:'▸ ';}.hia-site-directory[open]>summary:before{content:'▾ ';}[data-hia-site-navigation] .hia-sidebar{padding:13px;border:0;max-height:55dvh;overflow:auto}.hia-site-search-trigger{display:none}[data-hia-site-navigation] .hia-project-topic-header :is(h1,h2){font-size:1.6rem;overflow-wrap:anywhere}.hia-site-source-shell h1{font-size:1.9rem}.hia-site-reading-trigger{padding:5px 8px;min-height:34px;font-size:.72rem}}
+@media(max-width:370px){[data-hia-site-navigation] .hia-shell{width:calc(100% - 32px)}.hia-site-reading-trigger{padding:4px 6px}}
+@media(max-width:800px){.hia-site-source-shell>.hia-site-directory{display:none}.hia-site-source-mobile-directory{display:block;border:1px solid var(--hia-border);border-radius:8px;background:var(--hia-surface);margin-bottom:14px}.hia-site-source-mobile-directory>summary{padding:11px 13px;font-size:.83rem;font-weight:600}.hia-site-source-mobile-directory .hia-sidebar{max-height:none}}
+@media print{[data-hia-site-navigation] .hia-shell{display:block;width:100%;padding:0}.hia-site-directory,.hia-site-toc,.hia-site-mobile-outline,.hia-site-source-mobile-directory,[data-hia-site-navigation] dialog,[data-hia-reading-copy]{display:none!important}[data-hia-site-navigation] .hia-main{width:100%}}
+@media(forced-colors:active){.hia-site-directory,.hia-site-notice,[data-hia-site-navigation] dialog{border:1px solid CanvasText}[data-hia-site-navigation] a{color:LinkText}[data-hia-site-navigation] .hia-site-mark{background:Highlight;color:HighlightText}.hia-source-code-line:target,.hia-source-code-line:has(>.hia-source-line-number:target){outline:2px solid Highlight}}

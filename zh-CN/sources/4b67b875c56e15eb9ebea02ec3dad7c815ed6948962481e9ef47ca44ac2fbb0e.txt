@@ -1,0 +1,4 @@
+  action(callback: (...args: any[]) => any): this {
+    this.commandAction = callback
+    return this
+  }

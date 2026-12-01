@@ -1,0 +1,12 @@
+  /**
+   * Parse argv
+   */
+  parse(
+    argv?: string[],
+    {
+      run = true,
+    }: {
+      /** Whether to run the action for matched command */
+      run?: boolean | undefined
+    } = {},
+  ): ParsedArgv {

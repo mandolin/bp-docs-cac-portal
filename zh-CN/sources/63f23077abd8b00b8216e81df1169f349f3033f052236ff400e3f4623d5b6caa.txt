@@ -1,0 +1,10 @@
+  /**
+   * Show help message when `-h, --help` flags appear.
+   *
+   */
+  help(callback?: HelpCallback): this {
+    this.globalCommand.option('-h, --help', 'Display this message')
+    this.globalCommand.helpCallback = callback
+    this.showHelpOnExit = true
+    return this
+  }

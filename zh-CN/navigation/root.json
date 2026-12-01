@@ -1,0 +1,1 @@
+{"contract":"hia-project-navigation-shard","contractVersion":"0.1.0-draft","nodeId":"root","children":[{"id":"view:js","kind":"view","label":"JS","entryCount":7,"views":["js"],"childrenPath":"navigation/view-js-e8e3d8b5.json"},{"id":"view:other","kind":"view","label":"Other","entryCount":1,"views":["other"],"childrenPath":"navigation/view-other-f48dd194.json"}]}
